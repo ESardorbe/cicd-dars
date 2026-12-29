@@ -1,13 +1,14 @@
-FROM node:alpine as builder
+FROM node:24-alpine AS builder
 WORKDIR /app
-ADD package*.json ./
+COPY package*.json ./
 RUN npm ci
-ADD . .
-RUN npm run build --prod
+COPY . .
+RUN npm run build
 
-FROM node:alpine
+FROM node:24-alpine
 WORKDIR /app
-COPY --from=builder /app/dist ./dist
-ADD package*.json ./
+COPY package*.json ./
 RUN npm ci --omit=dev
-CMD [ "node", "dist/main.js" ]
+COPY --from=builder /app/dist ./dist
+USER node
+CMD ["node", "dist/main.js"]
