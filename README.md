@@ -2,10 +2,12 @@
 
 Kichik NestJS ilovasi ustida GitHub Actions va Docker mashqi.
 
-- **CI** (`.github/workflows/ci.yml`): har push va PR'da lint, build, testlar (Node 22 va 24), keyin Docker image yig'iladi va konteyner javob berishi tekshiriladi.
+- **CI** (`.github/workflows/ci.yml`): har push va PR'da lint, build, testlar (Node 24 va 26), keyin Docker image yig'iladi va konteyner javob berishi tekshiriladi.
 - **Docker Hub** (`.github/workflows/docker.yml`): image'ni `esardorbek/ci-cd:latest` ga chiqaradi. Faqat qo'lda ishga tushadi. `DOCKER_USERNAME` (variable) va `DOCKER_PASSWORD` (secret) kerak.
 
 ## Ishga tushirish
+
+Node.js 24 yoki undan yangi versiya kerak.
 
 ```bash
 npm install
